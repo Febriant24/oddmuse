@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e9">
+    <meta name="description" content="Katalog OddMuse: tote bag, stiker, dan gantungan kunci custom. Temukan desain khas kami atau ceritakan ide milikmu.">
+    <title>OddMuse — Benda kecil, cerita besar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="antialiased">
+    <div class="topline">BENDA KECIL, CERITA BESAR <span>✳</span> DIRANCANG DENGAN RASA</div>
+    <header class="site-header">
+      <a class="wordmark" href="#beranda" aria-label="OddMuse, beranda">odd<span>muse</span><sup>®</sup></a>
+      <nav aria-label="Navigasi utama">
+        <a href="#koleksi">Koleksi</a>
+        <a href="#tentang">Tentang kami</a>
+        <a href="#custom">Pesan custom</a>
+      </nav>
+      <a class="header-link" href="#koleksi">Jelajahi <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="beranda">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="spark">✳</span> HAL KECIL, VERSI KAMU</p>
+          <h1>Temukan<br>yang <em>kamu.</em></h1>
+          <p class="hero-description">Teman kecil untuk hari-hari biasa. Pilih desain OddMuse, atau ceritakan ide custom yang ingin kamu wujudkan.</p>
+          <a class="button button-dark" href="#koleksi">Lihat koleksi <span aria-hidden="true">↓</span></a>
+          <div class="hero-foot"><span>ODDMUSE / STUDIO</span><span>01 — 03</span></div>
+        </div>
+        <div class="hero-image">
+          <div class="hero-image-frame">
+            <img src="{{ url_for('static', filename='assets/oddmuse-tote.png') }}" alt="Tote bag kanvas OddMuse dengan logo hitam">
+          </div>
+          <span class="hero-sticker">A LITTLE<br>ODDNESS ✳</span>
+          <span class="hero-caption">YOUR EVERYDAY<br>LITTLE JOY</span>
+          <span class="hero-index">OBJECT NO. 001</span>
+        </div>
+      </section>
+
+      <div class="ticker" aria-label="Produk OddMuse">
+        <div class="ticker-track">
+          <span>TOTE BAG</span><b>✳</b><span>STICKER SET</span><b>✳</b><span>GANTUNGAN KUNCI</span><b>✳</b><span>DESAIN CUSTOM</span><b>✳</b>
+          <span>TOTE BAG</span><b>✳</b><span>STICKER SET</span><b>✳</b><span>GANTUNGAN KUNCI</span><b>✳</b><span>DESAIN CUSTOM</span><b>✳</b>
+        </div>
+      </div>
+
+      <section class="collection section-wrap" id="koleksi">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / PILIHAN ODDMUSE</p>
+            <h2>Tiga kecil<br><em>kesayangan.</em></h2>
+          </div>
+          <p class="section-intro">Dibuat untuk menemani keseharianmu. Pilih desain yang ada, atau buat versi custom.</p>
+        </div>
+        <div class="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {% for product in products %}
+          <article class="product-card">
+            <div class="product-photo">
+              <img src="{{ url_for('static', filename='assets/' ~ product['image']) }}" alt="{{ product['alt'] }}">
+              <span class="photo-label">{{ product['label'] }}</span>
+            </div>
+            <div class="product-info">
+              <p class="product-category">{{ product['category'] }}</p>
+              <h3>{{ product['name'] }}</h3>
+              <p class="product-description">{{ product['description'] }}</p>
+              <span class="product-price"><span>{{ product['price'] }}</span><span aria-hidden="true">↗</span></span>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        <p class="catalog-note">Harga stiker berlaku untuk 3 pcs. Harga di atas adalah harga produk desain standar.</p>
+      </section>
+
+      <section class="story" id="tentang">
+        <span class="story-index">02 / CERITA KAMI</span>
+        <div class="story-body">
+          <p class="eyebrow">BUKAN SEKADAR BARANG</p>
+          <h2>Hal kecil<br>yang terasa<br><em>kamu.</em></h2>
+          <p>OddMuse percaya barang sehari-hari boleh punya karakter. Dari tote bag sampai gantungan kunci, setiap desain dibuat untuk jadi bagian kecil dari ceritamu.</p>
+        </div>
+        <span class="story-mark">✳</span>
+      </section>
+
+      <section class="custom section-wrap" id="custom">
+        <div class="custom-copy">
+          <p class="eyebrow">03 / PUNYA IDE SENDIRI?</p>
+          <h2>Bikin yang<br><em>beda.</em></h2>
+          <p>Pilih produk dan ceritakan idemu. Warna, tulisan, atau detail kecil lainnya — kami ingin dengar inspirasimu.</p>
+          <div class="custom-steps">
+            <span><b>01</b> Pilih produk</span>
+            <span><b>02</b> Ceritakan ide</span>
+            <span><b>03</b> Diskusikan desain</span>
+          </div>
+        </div>
+        <div class="custom-cta">
+          <div class="form-heading"><span>FORMULIR CUSTOM</span><span>✳</span></div>
+          <p class="custom-cta-copy">Punya ide desain sendiri? Isi formulir custom OddMuse untuk membagikan detail pesananmu.</p>
+          <a class="button button-dark form-button" href="https://docs.google.com/forms/d/e/1FAIpQLSf0lQAZf4hKUF0dd2rQ-gs1CTHzlN8oAVdOlLGL9Zb3Ib30og/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Buka Google Form <span aria-hidden="true">↗</span></a>
+          <p class="form-note">Google Form akan terbuka di tab baru.</p>
+        </div>
+      </section>
+
+      <section class="closing">
+        <p>ODDMUSE / EVERYDAY LITTLE JOYS</p>
+        <h2>Keep it a little<br><em>odd.</em></h2>
+        <a href="#beranda" aria-label="Kembali ke atas">↑</a>
+      </section>
+    </main>
+    <footer class="footer">
+      <a class="wordmark" href="#beranda">odd<span>muse</span><sup>®</sup></a>
+      <span>Dibuat dengan rasa ✳</span>
+      <span>© 2026 ODDMUSE</span>
+    </footer>
+  </body>
+</html>
